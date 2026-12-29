@@ -2,7 +2,7 @@
 
 **Status: BETA.** xemcore 0.2.3 is usable for backtests, simulated accounts and armed REAL accounts, but config keys, APIs and the database layout can still change between releases.
 
-xemcore is a self-hosted trading engine for Binance USD-M Futures, written in Rust. Strategies run as separate Python processes, and every signal goes through the same risk, execution, accounting and reconciliation code in backtests, paper trading and live trading. The repository contains the engine, daemon, CLI, web dashboard, SQLite storage and the Python strategy SDK. No trading strategies are bundled.
+xemcore is an open-source, self-hosted trading framework and engine for Binance USD-M Futures, written in Rust. It is built for developers who want to run their own algorithmic trading stack: backtesting, paper trading and live execution share one codebase. Strategies run as separate Python processes, and every signal goes through the same risk, execution, accounting and reconciliation code in all three modes. The repository contains the engine, daemon, CLI, web dashboard, SQLite storage and the Python strategy SDK. No trading strategies are bundled.
 
 ## Screenshots
 
@@ -37,6 +37,8 @@ All screenshots use sample data from the built-in dashboard.
 **Login page.** Optional dashboard login. Passwords are stored as hashes in the config, sessions use signed HTTP-only cookies, and repeated failed attempts are blocked temporarily.
 
 ## What it is for
+
+Use it as a Rust trading framework for Binance Futures, a backtesting engine for Python strategies, or a self-hosted replacement for a pile of exchange scripts. Keep the risk engine, market-data hub, backtester, storage and dashboard, and bring your own strategies.
 
 - **Backtest strategies** on Binance USD-M historical data (klines or aggTrades) with fees, funding, slippage, SL/TP handling and one clock across all symbols.
 - **Paper trade** on live market data with a local SIMULATED account that uses the same risk checks and order lifecycle as live trading.
