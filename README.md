@@ -1,8 +1,12 @@
 # xemcore
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Status: BETA.** xemcore 0.2.3 is usable for backtests, simulated accounts and armed REAL accounts, but config keys, APIs and the database layout can still change between releases.
 
 xemcore is an open-source, self-hosted trading framework and engine for Binance USD-M Futures, written in Rust. It is built for developers who want to run their own algorithmic trading stack: backtesting, paper trading and live execution share one codebase. Strategies run as separate Python processes, and every signal goes through the same risk, execution, accounting and reconciliation code in all three modes. The repository contains the engine, daemon, CLI, web dashboard, SQLite storage and the Python strategy SDK. No trading strategies are bundled.
+
+**Contributors wanted.** xemcore is developed in the open. If you want to help with the engine, backtester, dashboard, docs or tests, start with [ROADMAP.md](ROADMAP.md) and the issues labeled `good first issue` or `help wanted`, or say hello in [Discussions](https://github.com/mrtzzo/xemcore-rs/discussions).
 
 ## Screenshots
 
@@ -347,7 +351,15 @@ The detailed reliability audit is in [FIX_REPORT.md](FIX_REPORT.md). The main op
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). The project is MIT licensed and intended to be forked and extended.
+xemcore is built in the open and contributions of every size are welcome: bug reports, tests, docs, dashboard work, engine fixes and design discussions.
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, tests and pull request rules.
+- Pick an issue from [ROADMAP.md](ROADMAP.md) or the ones labeled [`good first issue`](https://github.com/mrtzzo/xemcore-rs/labels/good%20first%20issue) / [`help wanted`](https://github.com/mrtzzo/xemcore-rs/labels/help%20wanted).
+- Use [Discussions](https://github.com/mrtzzo/xemcore-rs/discussions) for questions, setups and design ideas before starting larger changes.
+- Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), never in a public issue.
+- By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+The project is MIT licensed and intended to be forked and extended.
 
 ## License
 

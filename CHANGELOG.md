@@ -19,7 +19,8 @@ First public BETA release of xemcore 0.2.3.
 - SQLite store with tables for key/value state, blobs, trades, klines, equity, backtest jobs/trades/curves and the event journal.
 - Web dashboard (`assets/index.html`, `assets/login.html`) with `/healthz`, `/api/state`, `/api/live`, `/api/candles`, `/api/backtest`, `/api/history`, `/api/price`, optional login with signed session cookies, and IP allow list.
 - Optional Telegram notifications and commands.
-- English documentation (`README.md`, this changelog, `CONTRIBUTING.md`) and MIT license.
+- English documentation (`README.md`, this changelog, `CONTRIBUTING.md`, `ROADMAP.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`) and MIT license.
+- Community and CI setup: issue forms, pull request template, GitHub Discussions, area labels and a GitHub Actions workflow that builds and runs the test suite.
 
 ### Fixed
 

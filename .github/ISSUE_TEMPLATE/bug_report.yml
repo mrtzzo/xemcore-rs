@@ -1,0 +1,66 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Remove API keys, tokens, account data and private strategy code from everything you paste here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, config values (redacted), strategy input or backtest setup that trigger the problem.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options:
+        - Backtest
+        - SIMULATED account
+        - DEMO account
+        - REAL account
+        - Dashboard / web API
+        - CLI / daemon startup
+        - Strategy supervisor / SDK
+        - Build or tests
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: xemcore version or commit, OS/arch, Rust version, Python version.
+      placeholder: "0.2.3, Ubuntu 24.04 x86_64, Rust 1.85, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, errors or audit events
+      description: Relevant log lines, error messages, audit entries or a JSON report snippet. Redact secrets.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions for the same problem.
+          required: true
+        - label: I removed API keys, tokens, credentials, cookies and real account data.
+          required: true

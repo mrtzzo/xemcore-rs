@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest an improvement, a new capability or a roadmap item.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing or awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you want. API, CLI and config sketches are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Engine, risk and execution
+        - Backtesting
+        - Market data / Binance client
+        - Strategy supervisor / SDK
+        - Dashboard / web API
+        - Storage / SQLite
+        - Docs, examples and tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use now, or simpler options you considered.
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: How would you like to help?
+      options:
+        - I can implement or open a pull request
+        - I can test or review
+        - I am only suggesting the idea
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues and the roadmap for duplicate ideas.
+          required: true
