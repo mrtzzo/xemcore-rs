@@ -1,0 +1,28 @@
+# Build output
+/target/
+
+# Local databases / runtime state
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+backups/
+logs/
+*.log
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials.json
+credentials*.json
+
+# Private strategies (not part of the engine source)
+strategies/
+**/strategy.yaml
+**/strategy.yml
+**/strategy.py

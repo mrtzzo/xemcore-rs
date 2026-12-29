@@ -1,0 +1,31 @@
+[package]
+name = "xemcore"
+version = "0.2.3"
+edition = "2021"
+description = "xemcore 0.2.3 - Rust port of the Go source (1:1 behaviour)"
+
+[[bin]]
+name = "xemcore"
+path = "src/main.rs"
+
+[dependencies]
+async-trait = "0.1"
+http = "1"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+serde_yaml = "0.9"
+thiserror = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+url = "2"
+urlencoding = "2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+libc = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rand = "0.8"
+regex = "1"
