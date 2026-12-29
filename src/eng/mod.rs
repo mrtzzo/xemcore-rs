@@ -1,4 +1,4 @@
-//! Engine module root (Go: internal/eng package).
+//! Engine module root.
 pub mod close_state;
 pub mod engine;
 pub mod execution;

@@ -1,4 +1,4 @@
-//! Strategy supervision: spec, child process JSONL IPC, manager (Go: internal/sup).
+//! Strategy supervision: spec, child process JSONL IPC, manager.
 use crate::eng::{self, Engine};
 use crate::logx;
 use crate::mkt;
@@ -348,7 +348,7 @@ impl Child {
         };
         let net_mode = if o.allow_network { "allow" } else { "deny" };
 
-        // Resolve the configured strategy user (Go: credFor).
+        // Resolve the configured strategy user.
         #[cfg(unix)]
         let cred: Option<(u32, u32)> = {
             if o.user.is_empty() {
@@ -410,7 +410,7 @@ impl Child {
             use std::os::unix::process::CommandExt;
             cmd.pre_exec(move || {
                 libc::setpgid(0, 0);
-                // Pdeathsig: kill the strategy if the daemon dies (Go: SysProcAttr.Pdeathsig=SIGKILL)
+                // Pdeathsig: kill the strategy if the daemon dies.
                 libc::prctl(
                     libc::PR_SET_PDEATHSIG,
                     libc::SIGKILL as libc::c_ulong,
@@ -684,7 +684,7 @@ impl Child {
             }
             "hb" => {
                 // Live Python strategies report the last processed event sequence in their
-                // heartbeat (Go parity: readLoop calls touchAck for "hb" too). Without advancing
+                // heartbeat (the reader calls touchAck for "hb" too). Without advancing
                 // ack here, live strategies accumulate pending events and are killed by the
                 // 5000ms execution-timeout watchdog after their first market event.
                 self.touch_ack(seq);
@@ -2159,7 +2159,7 @@ mod seq_tests {
             recv: 102,
             ..Default::default()
         }));
-        // Live SDK reports the last processed event in heartbeat seq (Go parity).
+        // Live SDK reports the last processed event in heartbeat seq.
         c.on_line(r#"{"t":"hb","seq":2}"#);
         assert_eq!(c.ack.load(Ordering::SeqCst), 2);
         assert_eq!(c.pending(), 0);

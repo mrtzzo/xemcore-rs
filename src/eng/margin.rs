@@ -1,7 +1,7 @@
 //! Margin mode conversion layer.
 //!
 //! Internal representation stays `CROSS`/`ISOLATED` (backward compatible with existing account /
-//! position JSON and Go-compatible state). The exchange REST API expects `CROSSED`/`ISOLATED`;
+//! position JSON and existing persisted state). The exchange REST API expects `CROSSED`/`ISOLATED`;
 //! configuration may use either `CROSS` or `CROSSED`. Invalid values are rejected with a typed
 //! error and never silently substituted.
 use std::fmt;

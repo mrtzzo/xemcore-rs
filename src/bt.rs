@@ -1,4 +1,4 @@
-//! Backtest runner: candle/tick replay through the risk engine (Go: internal/bt).
+//! Backtest runner: candle/tick replay through the risk engine.
 use crate::bn;
 use crate::eng::{self, Engine, Feed as FeedTrait};
 use crate::logx::Logger;

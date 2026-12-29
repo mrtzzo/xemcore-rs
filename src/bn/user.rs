@@ -1,4 +1,4 @@
-//! Binance private user-data stream (Go: internal/bn/user.go).
+//! Binance private user-data stream.
 use super::rest::Client;
 use crate::logx::Logger;
 use crate::xt;

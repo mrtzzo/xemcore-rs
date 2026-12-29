@@ -1,4 +1,4 @@
-//! Shared types and helpers (Go: internal/xt).
+//! Shared types and helpers.
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -768,7 +768,7 @@ pub fn decimals(step: f64) -> i32 {
     }
 }
 
-/// Go strconv.FormatFloat(v, 'f', prec, 64) with prec = -1 meaning shortest.
+/// Format a float with fixed precision; prec = -1 means the shortest representation.
 pub fn fmt_float(v: f64, prec: i32) -> String {
     if prec < 0 {
         let mut s = format!("{}", v);
@@ -778,7 +778,7 @@ pub fn fmt_float(v: f64, prec: i32) -> String {
             && !s.contains("inf")
             && !s.contains("NaN")
         {
-            // Go 'f' -1 format for whole numbers prints without ".0"
+            // shortest format for whole numbers prints without ".0"
         }
         if let Some(stripped) = s.strip_suffix(".0") {
             s = stripped.to_string();
@@ -806,7 +806,7 @@ pub fn nearest(v: f64, step: f64) -> f64 {
 pub fn fmt_step(v: f64, step: f64) -> String {
     fmt_float(v, decimals(step))
 }
-/// Go: xt.F - ParseFloat ignoring errors (0 on error).
+/// Parse a float, ignoring errors (0 on error).
 pub fn f(s: &str) -> f64 {
     s.trim().parse::<f64>().unwrap_or(0.0)
 }

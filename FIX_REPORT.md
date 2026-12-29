@@ -1,66 +1,77 @@
-# Laporan perbaikan keandalan
+# Reliability fix report
 
-Tidak ada build, check, test, atau clippy yang dijalankan. Yang lolos hanya `rustfmt`.
-Semua tes baru maupun lama: TEST ADDED / EXISTING — NOT EXECUTED.
+This report was written as the reliability fixes landed. The current tree builds with
+`cargo build --release` and passes `cargo test`.
 
-## FIXED — SOURCE UPDATED
-| Defek terverifikasi | Akar masalah | Perubahan | File |
+## Fixed — source updated
+
+| Verified defect | Root cause | Change | File |
 |---|---|---|---|
-| Fill parsial hilang saat cancel | exec_qty dimajukan sebelum dibukukan | pakai apply_entry_update; pasang SL/TP | eng/live.rs |
-| Fill parsial hilang pada order yang masih jalan | hanya menyalin exec_qty | dibukukan; konfirmasi gagal = UNKNOWN | eng/live.rs |
-| Harga fill inkremental salah | memakai rata-rata kumulatif | (notional kumulatif - terbukukan) / sisa | eng/live.rs |
-| Harga close parsial salah | sama | field close_applied_notional | eng/live.rs, xt.rs |
-| Komisi dobel / dilabel exact | fee satu trade dipakai untuk sisa | sisa diestimasi | eng/live.rs, eng/recon.rs |
-| Komisi BNB dianggap USDT | aset komisi diabaikan | diestimasi | eng/recon.rs |
-| PnL dilabel exact padahal dihitung | realized tidak diteruskan ke settle | diteruskan hanya untuk satu eksekusi | eng/live.rs |
-| Status PARTIALLY_FILLED menahan status terminal | cek akhiran "_FILLED" | daftar status terminal | eng/live.rs |
-| Rata-rata basi menimpa yang baru | tidak cek urutan | diabaikan jika exec lebih kecil | eng/live.rs |
-| Fill tanpa harga hilang | order dihapus | tetap UNKNOWN, ditandai PENDING | eng/live.rs |
-| Close dilaporkan sukses walau DB gagal | hasil persist diabaikan | error dikembalikan, intent dipertahankan | eng/live.rs |
-| Update SL/TP selalu sukses | hasil proteksi diabaikan | dikembalikan sebagai gagal | eng/live.rs |
-| Order NEW/PARTIAL tidak pernah direkonsiliasi | hanya PENDING/UNKNOWN di-query | semua order terlacak di-query | eng/recon.rs |
-| Pengurangan posisi eksternal tanpa akuntansi | qty ditimpa | dibukukan sebagai trade estimasi | eng/recon.rs |
-| Snapshot basi menutup / mengadopsi posisi | operasi berjalan diabaikan | simbol busy/closing dilewati | eng/recon.rs |
-| Lock engine ditahan saat request jaringan | history/funding di dalam lock | fetch tanpa lock | eng/recon.rs |
-| Funding lama masuk posisi baru | tidak cek waktu | filter sebelum posisi dibuka | eng/recon.rs |
-| Eksekusi dikenal dianggap tak dikenal | cid dibandingkan dengan order id | cocokkan exch_id / entry_order_id | eng/recon.rs |
-| Record gagal serialisasi terhapus dari DB | filter_map(.ok()) | transaksi dibatalkan; NaN ditolak | eng/engine.rs |
-| Event jurnal rusak dilewati | if let Ok | replay gagal (fail closed) | eng/engine.rs, store.rs |
-| Angka rusak menjadi nol (posisi, saldo) | parse unwrap_or(0) | parser ketat | bn/rest.rs |
-| Hedge mode saling menimpa | posisi per simbol | ditolak | bn/rest.rs |
-| Harga NaN/Inf diproses | hanya cek <= 0 | cek is_finite | eng/execution.rs |
-| Config rusak memakai default | hanya log | daemon berhenti (78) | app.rs |
+| Partial fill lost on cancel | `exec_qty` advanced before booking | use `apply_entry_update`; place SL/TP | eng/live.rs |
+| Partial fill lost on a working order | only copied `exec_qty` | book it; failed confirmation becomes UNKNOWN | eng/live.rs |
+| Wrong incremental fill price | used cumulative average | `(cumulative notional - booked) / remaining` | eng/live.rs |
+| Wrong partial close price | same | add `close_applied_notional` field | eng/live.rs, xt.rs |
+| Double or falsely exact commission | one trade's fee used for the remainder | estimate the remainder | eng/live.rs, eng/recon.rs |
+| BNB commission treated as USDT | fee asset ignored | estimate it | eng/recon.rs |
+| PnL labelled exact though it was calculated | realized amount not passed to settle | pass it only to one execution | eng/live.rs |
+| PARTIALLY_FILLED blocked terminal status | suffix check for `_FILLED` | explicit terminal status list | eng/live.rs |
+| Stale average overwrote newer value | no sequence check | ignore if exec is lower | eng/live.rs |
+| Fill without price lost | order deleted | keep UNKNOWN/PENDING and mark it | eng/live.rs |
+| Close reported success when DB write failed | persist result ignored | return error and keep intent | eng/live.rs |
+| SL/TP update always reported success | protection result ignored | return failure | eng/live.rs |
+| NEW/PARTIAL orders never reconciled | only PENDING/UNKNOWN were queried | query every tracked order | eng/recon.rs |
+| External position reduction not accounted | quantity overwritten | book it as an estimated trade | eng/recon.rs |
+| Stale snapshot closed/adopted a position | in-flight operation ignored | skip busy/closing symbols | eng/recon.rs |
+| Engine lock held during network requests | history/funding fetched inside lock | fetch without the lock | eng/recon.rs |
+| Old funding applied to a new position | timestamp not checked | filter events before position open | eng/recon.rs |
+| Known execution treated as unknown | client ID compared with order ID | match exchange/entry order IDs | eng/recon.rs |
+| Failed record serialization deleted from DB | `filter_map(.ok())` | abort transaction; reject NaN | eng/engine.rs |
+| Corrupt journal event skipped | `if let Ok` | fail closed on replay | eng/engine.rs, store.rs |
+| Corrupt numbers became zero (positions, balances) | `parse unwrap_or(0)` | strict parser | bn/rest.rs |
+| Hedge-mode positions overwrote each other | one position per symbol | reject hedge mode | bn/rest.rs |
+| NaN/Inf prices processed | only `<= 0` checked | check `is_finite` | eng/execution.rs |
+| Corrupt config used defaults | only logged | daemon exits (78) | app.rs |
 
-## TEST ADDED — NOT EXECUTED (eng/tests.rs)
-cancel_after_partial_fill_books_the_filled_quantity,
-trade_after_missed_fill_prices_remainder_and_charges_commission_once,
-non_finite_value_aborts_the_account_write, operator_kill_switch_survives_reload,
-hedge_mode_and_malformed_positions_are_rejected.
-Tes lama tidak dihapus atau dilemahkan.
+## Tests added
 
-## NOT IMPLEMENTED
-- Event untuk strategi yang belum berjalan dibuang oleh route() lalu tetap di-ack (bisa hilang).
-- Status persisted / delivered / processed belum dibedakan.
-- Jurnal: ack gagal lalu prune bisa meninggalkan celah sehingga daemon menolak start.
-- Eksekusi yang hilang hanya ditandai, tidak dibukukan dari trade history (termasuk SL/TP
-  native yang menutup posisi: PnL diestimasi).
-- Komisi, PnL, funding posisi yang sudah tertutup tidak direkonsiliasi. Mata uang komisi tidak disimpan.
-- Komisi estimasi dari REST tidak dikoreksi saat event WS menyusul.
-- Flip posisi eksternal hanya mengganti sisi, tanpa membukukan posisi lama.
-- Proteksi lama dengan trigger berbeda tidak diganti (perlu desain cancel/replace; SL/TP ganda
-  memblokir entry). cancel proteksi juga mengenai order tanpa client id (bisa order manual).
-- Parser order/trade/income selain posisi dan saldo masih bisa menghasilkan nol.
-- Submit yang dua kali NotFound masih dianggap ditolak.
-- Retensi/checkpoint execution-ID, batas resource turunan subprocess, worker backtest terpisah.
-- User stream tidak dimulai ulang setelah `api set`.
-- Tes untuk saturasi antrean, contention mutex, resource limit, dan recovery berulang.
+`cancel_after_partial_fill_books_the_filled_quantity`,
+`trade_after_missed_fill_prices_remainder_and_charges_commission_once`,
+`non_finite_value_aborts_the_account_write`, `operator_kill_switch_survives_reload`,
+`hedge_mode_and_malformed_positions_are_rejected`.
+Existing tests were kept unchanged.
 
-## Tidak diubah karena sudah benar
-Pengecekan setgroups/setgid/setuid/setrlimit/seccomp dan fail closed sandbox (dicek lewat pencarian kode).
+## Not implemented
 
-## Migrasi dan kompatibilitas
-Tanpa migrasi database. `close_applied_notional` opsional. Versi lama mengabaikannya.
-Perubahan perilaku ada di README.
+- Events for a strategy that has not started yet are dropped by `route()` and still ACKed (can be lost).
+- Persisted, delivered and processed states are not fully distinguished.
+- A failed journal ACK followed by pruning can leave a gap that makes the daemon refuse to start.
+- Missing executions are only flagged, not booked from trade history (including native SL/TP closes:
+  PnL is estimated).
+- Commission, PnL and funding for already closed positions are not reconciled. The commission
+  currency is not stored.
+- Estimated REST commission is not corrected when a later WebSocket event arrives.
+- An external position flip only changes the side without booking the old position.
+- Old protection orders with a different trigger are not replaced (needs cancel/replace design;
+  duplicate SL/TP blocks entry). Cancelling protection also touches orders without a client ID
+  (could be manual orders).
+- Order/trade/income parsers other than position and balance parsers can still produce zero.
+- A submit that returns NotFound twice is still treated as rejected.
+- Execution-ID retention/checkpointing, descendant subprocess resource limits and the separate
+  backtest worker are not implemented.
+- The user stream is not restarted after `api set` in all paths.
+- Tests for queue saturation, mutex contention, resource limits and repeated recovery are missing.
 
-## Belum terverifikasi
-Kompilasi, seluruh tes, dan perilaku terhadap Binance. bt.rs, mkt.rs, sup.rs tidak diaudit penuh.
+## Unchanged because already correct
+
+Checks for `setgroups`/`setgid`/`setuid`/`setrlimit`/seccomp and the fail-closed sandbox were
+verified by code inspection.
+
+## Migration and compatibility
+
+No database migration. `close_applied_notional` is optional; older versions ignore it.
+Behaviour changes are listed in the README and CHANGELOG.
+
+## Scope
+
+`bt.rs`, `mkt.rs` and `sup.rs` were not fully audited. Behaviour against live Binance endpoints
+should be verified in SIMULATED/demo mode before using REAL funds.

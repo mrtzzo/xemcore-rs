@@ -1,4 +1,4 @@
-//! Binance REST client (Go: internal/bn/rest.go).
+//! Binance REST client.
 use super::errors::*;
 use crate::xt;
 use hmac::{Hmac, Mac};
@@ -179,7 +179,7 @@ impl Client {
         if self.weight.load(Ordering::SeqCst) > 2000 && !urgent {
             tokio::time::sleep(Duration::from_secs(2)).await;
         }
-        // throttle (short synchronous mutex; sleep outside lock would be closer to Go, but 40ms max)
+        // throttle (short synchronous mutex; sleeps are capped at 40ms)
         self.throttle();
         if signed {
             if !self.has_keys() {
@@ -1248,7 +1248,7 @@ impl Client {
         } else {
             start.max((snapshot - chrono::Duration::days(183)).timestamp_millis())
         };
-        // Go: snapshot.AddDate(0,-6,0): approximate via calendar months
+        // subtract 6 calendar months
         if start > end {
             return Ok(Vec::new());
         }

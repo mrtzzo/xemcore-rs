@@ -1,4 +1,4 @@
-//! Risk config, effective merge and reports (Go: internal/eng/risk.go).
+//! Risk config, effective merge and reports.
 use crate::bn;
 use crate::xt;
 use serde::{Deserialize, Serialize};
@@ -335,7 +335,7 @@ pub fn build_report(
 }
 
 fn fmt_g(v: f64) -> String {
-    // Go %.8g
+    // %.8g format
     if v == 0.0 {
         return "0".into();
     }
@@ -351,7 +351,7 @@ fn fmt_g(v: f64) -> String {
         s
     } else {
         let s = format!("{:e}", v);
-        // convert Go exponent form to e-05 style: Rust gives e-5
+        // normalize exponent form to e-05 style (Rust gives e-5)
         if let Some(pos) = s.find('e') {
             let (m, e) = s.split_at(pos);
             let exp = &e[1..];

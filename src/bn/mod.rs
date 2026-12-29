@@ -1,4 +1,4 @@
-//! Binance USD-M Futures REST/WebSocket client (Go: internal/bn).
+//! Binance USD-M Futures REST/WebSocket client.
 pub mod errors;
 pub mod income;
 pub mod rest;

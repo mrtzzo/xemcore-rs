@@ -1,4 +1,4 @@
-//! Auto-reconnecting Binance WebSocket (Go: internal/bn/ws.go).
+//! Auto-reconnecting Binance WebSocket.
 use crate::logx::Logger;
 use futures_util::{SinkExt, StreamExt};
 use rand::Rng;

@@ -1,4 +1,4 @@
-//! SQLite store (Go: internal/store). Uses rusqlite with the bundled SQLite.
+//! SQLite store. Uses rusqlite with the bundled SQLite.
 use crate::xt;
 use rusqlite::{params, Connection, OptionalExtension, Transaction};
 use std::path::{Path, PathBuf};
@@ -244,7 +244,7 @@ impl Store {
         .flatten()
     }
 
-    /// Writes account + positions + orders + trades in ONE transaction (Go: SaveAccount).
+    /// Writes account + positions + orders + trades in one transaction.
     pub fn save_account(
         &self,
         id: &str,

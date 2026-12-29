@@ -1,4 +1,4 @@
-//! Engine part 2: signals, simulation, price handling, views (Go: internal/eng/engine.go rest).
+//! Engine part 2: signals, simulation, price handling, views.
 use super::*;
 use crate::bn::SymbolInfo;
 use crate::xt;

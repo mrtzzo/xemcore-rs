@@ -1,4 +1,4 @@
-//! Size-rotating, secret-redacting log writer (Go: internal/logx).
+//! Size-rotating, secret-redacting log writer.
 use regex::Regex;
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
@@ -121,7 +121,7 @@ impl Rotator {
     }
 }
 
-/// Simple text logger (replaces Go log/slog TextHandler output enough for CLI/daemon logs).
+/// Simple text logger for CLI/daemon logs.
 #[derive(Clone)]
 pub struct Logger {
     pub out: std::sync::Arc<Mutex<Box<dyn Write + Send>>>,

@@ -1,4 +1,4 @@
-//! Disk-first backtest storage (Go: internal/store/btstore.go).
+//! Disk-first backtest storage.
 use super::*;
 use crate::xt;
 use rusqlite::{params, OptionalExtension};

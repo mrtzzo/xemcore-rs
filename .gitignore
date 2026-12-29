@@ -21,6 +21,10 @@ logs/
 credentials.json
 credentials*.json
 
+# Python caches
+__pycache__/
+*.py[cod]
+
 # Private strategies (not part of the engine source)
 strategies/
 **/strategy.yaml

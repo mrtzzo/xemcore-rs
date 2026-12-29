@@ -1,4 +1,4 @@
-//! Application wiring + control commands (Go: internal/app).
+//! Application wiring + control commands.
 use crate::bn;
 use crate::bt;
 use crate::creds;
@@ -343,7 +343,7 @@ pub fn bad(msg: impl Into<String>) -> ctl::Resp {
 }
 
 pub fn tbl(head: &[&str], rows: &[Vec<String>]) -> String {
-    // replicate Go tabwriter with padding=2, space
+    // tabwriter-style columns with padding=2, space
     let ncol = head.len();
     let mut widths = vec![0usize; ncol];
     for (i, h) in head.iter().enumerate() {
@@ -963,7 +963,7 @@ impl App {
             });
         }
         // reconcile loop (own thread + current-thread runtime: reconcile holds guards across awaits
-        // like the Go code holds e.mu across phases - safe on a single-threaded runtime)
+        // holds e.mu across phases - safe on a single-threaded runtime)
         {
             let app = self.clone();
             let kicks = self.eng.kick_rx.lock().unwrap().take();

@@ -1,4 +1,4 @@
-//! Unix-socket control channel + single-instance lock (Go: internal/ctl).
+//! Unix-socket control channel + single-instance lock.
 use crate::logx::Logger;
 use serde::{Deserialize, Serialize};
 use std::io::{BufRead, BufReader, Write};

@@ -1,4 +1,4 @@
-//! Risk engine, order manager, simulated execution (Go: internal/eng/engine.go).
+//! Risk engine, order manager, simulated execution.
 use super::*;
 use crate::logx::Logger;
 use crate::store::Store;
@@ -368,7 +368,7 @@ impl Engine {
             kick_tx,
             kick_rx: Mutex::new(Some(kick_rx)),
         });
-        // watcher thread: same semantics as Go refreshWatch (called with the engine lock held): it reads
+        // watcher thread: refresh loop called with the engine lock held; it reads
         // positions/orders and calls the watch callback. Here it runs asynchronously and recomputes on
         // demand for the requested symbols (coalesced).
         let w = Arc::downgrade(&eng);

@@ -1,4 +1,4 @@
-//! Exchange-mode execution: live entry/close, protection, cancel (Go: internal/eng/live.go).
+//! Exchange-mode execution: live entry/close, protection, cancel.
 use super::*;
 use crate::bn::{self, Client, OrderResp, UserTrade};
 use crate::xt;

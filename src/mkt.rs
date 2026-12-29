@@ -1,4 +1,4 @@
-//! Shared market-data hub (Go: internal/mkt). Symbols, Builder, Hub.
+//! Shared market-data hub. Symbols, Builder, Hub.
 use crate::bn;
 use crate::logx::Logger;
 use crate::store::Store;

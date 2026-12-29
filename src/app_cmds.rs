@@ -1,4 +1,4 @@
-//! App command dispatcher and CLI-output commands (Go: internal/app/cmds.go, selftest.go).
+//! App command dispatcher and CLI-output commands.
 use crate::app::*;
 use crate::bt;
 use crate::creds;

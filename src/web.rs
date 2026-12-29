@@ -1,4 +1,4 @@
-//! Read-only web dashboard (Go: internal/web). Minimal HTTP/1.1 server using tokio TCP.
+//! Read-only web dashboard. Minimal HTTP/1.1 server using tokio TCP.
 use crate::logx::Logger;
 use crate::xt;
 use serde_json::Value;

@@ -1,4 +1,4 @@
-//! Exchange reconciliation, user-stream handling, kill switch (Go: internal/eng/recon.go).
+//! Exchange reconciliation, user-stream handling, kill switch.
 use super::*;
 use crate::bn;
 use crate::xt;

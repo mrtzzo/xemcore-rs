@@ -1,4 +1,4 @@
-//! System monitor (Go: internal/sysmon).
+//! System monitor.
 use serde::{Deserialize, Serialize};
 use std::sync::{Arc, Mutex};
 
@@ -145,7 +145,7 @@ impl Monitor {
     }
     pub fn refresh(&self) -> Mon {
         let mut g = self.last.lock().unwrap();
-        // Daemon's OWN CPU usage (Go: Info.ProcCPUPct = delta(proc ticks)/HZ/dt*100). The whole-VM
+        // Daemon's own CPU usage from process tick deltas. The whole-VM
         // /proc/stat figure is not what "cpu" in status should show.
         let ticks = read_proc_ticks();
         let pct = {

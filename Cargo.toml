@@ -2,7 +2,10 @@
 name = "xemcore"
 version = "0.2.3"
 edition = "2021"
-description = "xemcore 0.2.3 - Rust port of the Go source (1:1 behaviour)"
+description = "xemcore 0.2.3 (BETA) - self-hosted Binance USD-M Futures trading engine"
+license = "MIT"
+repository = "https://github.com/mrtzzo/xemcore-rs"
+keywords = ["trading", "binance", "futures", "backtesting", "trading-bot"]
 
 [[bin]]
 name = "xemcore"

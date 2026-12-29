@@ -1,4 +1,4 @@
-//! Binance income endpoint (Go: internal/bn/income.go).
+//! Binance income endpoint.
 use super::errors::*;
 use super::rest::{finite_decimal, Client, Params};
 use crate::xt;
@@ -29,7 +29,7 @@ impl Client {
         if from > to {
             return Ok(Vec::new());
         }
-        // Go: now.AddDate(0, -3, 0)
+        // subtract 3 calendar months
         let mut y = now.year();
         let mut m = now.month() as i32 - 3;
         if m <= 0 {

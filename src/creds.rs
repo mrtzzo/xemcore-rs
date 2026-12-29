@@ -1,4 +1,4 @@
-//! Credential profiles stored in a 0600 file, validated against Binance (Go: internal/creds).
+//! Credential profiles stored in a 0600 file, validated against Binance.
 use crate::bn;
 use crate::logx;
 use crate::xt;

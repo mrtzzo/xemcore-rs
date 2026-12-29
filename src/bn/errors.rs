@@ -1,4 +1,4 @@
-//! Binance client errors (Go: internal/bn/errors.go).
+//! Binance client errors.
 use std::fmt;
 
 #[derive(Debug, Clone)]

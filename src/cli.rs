@@ -1,4 +1,4 @@
-//! xemcore CLI + daemon (Go: cmd/xemcore/main.go).
+//! xemcore CLI + daemon.
 use crate::app;
 use crate::bt;
 use crate::creds;
