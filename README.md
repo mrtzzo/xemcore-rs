@@ -1,5 +1,6 @@
 # xemcore
 
+[![CI](https://github.com/mrtzzo/xemcore-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/mrtzzo/xemcore-rs/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Status: BETA.** xemcore 0.2.3 is usable for backtests, simulated accounts and armed REAL accounts, but config keys, APIs and the database layout can still change between releases.

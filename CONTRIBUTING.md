@@ -78,9 +78,11 @@ Ctrl-C when done. Keep demo keys and test data out of git.
 - `sdk/`: Python strategy SDK.
 - `docs/screenshots/`: dashboard screenshots used in the README.
 
-## Tests
+## Tests and CI
 
-Run the full suite locally before pushing:
+Every pull request runs the GitHub Actions workflow in
+`.github/workflows/ci.yml`, which builds with `--locked` and runs the full test
+suite. Run the same commands locally before pushing:
 
 ```bash
 cargo build --locked
