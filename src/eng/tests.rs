@@ -914,6 +914,26 @@ fn reconcile_fails_closed_when_rest_unavailable() {
 }
 
 #[test]
+fn reconcile_recovers_from_degraded_after_transient_failure() {
+    let c = setup();
+    c.ex.st.lock().unwrap().fail_positions = true;
+    assert!(block(c.eng.reconcile(xt::REAL)).is_err());
+    {
+        let st = c.eng.st.lock().unwrap();
+        let a = st.accts.get("s:REAL").unwrap();
+        assert_eq!(a.raw.recon, "DEGRADED");
+        assert!(!a.raw.recon_error.is_empty());
+    }
+    c.ex.st.lock().unwrap().fail_positions = false;
+    let r = block(c.eng.reconcile(xt::REAL));
+    assert!(r.is_ok(), "{:?}", r.err());
+    let st = c.eng.st.lock().unwrap();
+    let a = st.accts.get("s:REAL").unwrap();
+    assert_eq!(a.raw.recon, "OK");
+    assert!(a.raw.recon_error.is_empty());
+}
+
+#[test]
 fn reconcile_detects_external_partial_close() {
     let c = setup();
     {

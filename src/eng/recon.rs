@@ -1026,12 +1026,10 @@ impl Engine {
                 }
             }
         }
-        // accounts that had only clean snapshots are healthy
+        // accounts that had only clean snapshots are healthy again (a previous transient failure
+        // must not leave the account stuck in DEGRADED with its old error message)
         for a in st.accts.values_mut() {
-            if a.raw.mode == mode
-                && (a.raw.recon.is_empty() || a.raw.recon == "DEGRADED")
-                && a.raw.recon_error.is_empty()
-            {
+            if a.raw.mode == mode && (a.raw.recon.is_empty() || a.raw.recon == "DEGRADED") {
                 a.raw.mark_recon("OK", "");
             }
         }
