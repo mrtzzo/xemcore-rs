@@ -382,8 +382,9 @@ impl Engine {
         let Some(a0) = s.accts.get(acct) else {
             return rej(format!("unknown account {}", acct));
         };
-        let _ = a0;
-        let ex_mode = false;
+        if a0.ex_mode() {
+            return rej("exchange-mode signals must use submit_async");
+        }
         let mut s2 = sig.clone();
         s2.action = sig.action.to_uppercase();
         s2.symbol = sig.symbol.to_uppercase();
@@ -401,9 +402,6 @@ impl Engine {
             }
             a.raw.seen.insert(s2.id.clone(), now);
             a.dirty = true;
-        }
-        if ex_mode {
-            return rej("exchange-mode signals must use submit_async");
         }
         // SIMULATED executes under the lock; take the account out of the map so &State and &mut Account coexist
         let r;

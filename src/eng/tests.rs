@@ -1064,6 +1064,72 @@ fn confirmed_cancel_removes_order_tracking() {
 // ---------------- P1-A: durable order lifecycle / unknown outcome ----------------
 
 #[test]
+fn sync_submit_refuses_exchange_accounts_without_side_effects() {
+    let c = setup();
+    let sig = xt::Signal {
+        action: "LONG".into(),
+        symbol: "BTCUSDT".into(),
+        order_type: "LIMIT".into(),
+        price: 96.0,
+        sl: 90.0,
+        tp: 120.0,
+        id: "fibL-test".into(),
+        ..Default::default()
+    };
+    let r = c.eng.submit("s:REAL", &sig);
+    assert!(!r.ok, "sync submit must not execute exchange-mode signals");
+    assert!(r.reason.contains("submit_async"), "reason: {}", r.reason);
+    assert_eq!(
+        c.ex.submits.load(AO::SeqCst),
+        0,
+        "sync submit must not reach the exchange"
+    );
+    let st = c.eng.st.lock().unwrap();
+    let a = st.accts.get("s:REAL").unwrap();
+    assert!(a.ord.is_empty(), "no simulated order tracked on exchange account");
+    assert!(a.pos.is_empty(), "no simulated position opened on exchange account");
+    assert!(a.raw.seen.is_empty(), "rejected signal id must not be marked seen");
+    drop(st);
+    // The async path still reaches the exchange for the same signal id.
+    let r2 = block(c.eng.submit_async("s:REAL", &sig));
+    assert!(r2.ok, "{}", r2.reason);
+    assert_eq!(c.ex.submits.load(AO::SeqCst), 1);
+}
+
+#[test]
+fn reconcile_drops_phantom_order_never_seen_by_exchange() {
+    let c = setup();
+    {
+        let mut st = c.eng.st.lock().unwrap();
+        let a = st.accts.get_mut("s:REAL").unwrap();
+        a.ord.insert(
+            "xcphantom".into(),
+            xt::Order {
+                id: "xcphantom".into(),
+                acct: "s:REAL".into(),
+                symbol: "BTCUSDT".into(),
+                side: "BUY".into(),
+                action: "LONG".into(),
+                typ: "LIMIT".into(),
+                price: 96.0,
+                qty: 0.1,
+                status: "NEW".into(),
+                exch_id: String::new(),
+                ..Default::default()
+            },
+        );
+    }
+    let r = block(c.eng.reconcile(xt::REAL));
+    assert!(r.is_ok(), "{:?}", r.err());
+    let st = c.eng.st.lock().unwrap();
+    let a = st.accts.get("s:REAL").unwrap();
+    assert!(
+        !a.ord.contains_key("xcphantom"),
+        "local NEW order absent on exchange and without exch_id must be dropped"
+    );
+}
+
+#[test]
 fn submit_timeout_leaves_order_explicitly_unknown_not_removed() {
     let c = setup();
     c.ex.st.lock().unwrap().submit_error = true;

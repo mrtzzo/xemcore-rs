@@ -139,16 +139,24 @@ impl Engine {
                     }
                     Err(ExchangeError::NotFound) => {
                         if let Some(a) = st.accts.get_mut(&acct) {
-                            if let Some(o) = a.ord.get(&cid) {
-                                // unknown order: the exchange never accepted it (or it has fully expired)
-                                if o.status == xt::ST_UNKNOWN {
-                                    a.ord.remove(&cid);
-                                    a.busy.remove(&sym);
-                                    a.dirty = true;
-                                    self.persist(a);
-                                } else if o.status == xt::ST_PENDING_SUBMIT {
-                                    // may still be in flight; leave for next reconcile
-                                }
+                            // unknown order: the exchange never accepted it (or it has fully expired).
+                            // A local order with no exchange id that the exchange never saw is a
+                            // phantom (e.g. a persisted intent whose submit never reached Binance);
+                            // drop it so it cannot hold reserved margin forever.
+                            let drop_phantom = a
+                                .ord
+                                .get(&cid)
+                                .map(|o| {
+                                    o.status == xt::ST_UNKNOWN
+                                        || (o.status != xt::ST_PENDING_SUBMIT
+                                            && o.exch_id.is_empty())
+                                })
+                                .unwrap_or(false);
+                            if drop_phantom {
+                                a.ord.remove(&cid);
+                                a.busy.remove(&sym);
+                                a.dirty = true;
+                                self.persist(a);
                             }
                         }
                     }

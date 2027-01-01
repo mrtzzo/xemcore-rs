@@ -1404,7 +1404,7 @@ impl Manager {
                 }
                 match rx.recv_timeout(Duration::from_millis(200)) {
                     Ok(s) => {
-                        let _ = eng.submit(&acct, &s);
+                        let _ = futures_block_on(eng.submit_async(&acct, &s));
                     }
                     Err(std::sync::mpsc::RecvTimeoutError::Timeout) => continue,
                     Err(_) => return,
